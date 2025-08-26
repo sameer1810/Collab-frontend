@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collective-Canvas</title>
+  <script src="https://kit.fontawesome.com/d3e48ad6ce.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <div id="app"></div>
+  <nav class="navbar">
+    <h1 class="title" id="navbar-logo">🖌️ Collective-Canvas</h1>
+    <p>
+      Collective canvas is a collaborative drawing/whiteboarding tool. <a
+        href="https://github.com/jatinkumar-me/collective-canvas" target="_blank"><button><i class="fa fa-github"></i>
+          Github </button></a>
+    </p>
+  </nav>
+
+  <hr />
+
+  <p>
+    Press <kbd>Ctrl + Z</kbd> to undo and <kbd>Ctrl + R</kbd> to redo.
+  </p>
+
+  <main>
+
+    <div id="edit" class="edit">
+      <button id="clear-canvas" class="edit-button" aria-label="clear canvas" type="button"
+        title="This only clears the canvas of the current user">
+        <i class="fa fa-file-o" aria-hidden="true"></i>
+        clear canvas
+      </button>
+      <button id="save-canvas" class="save-button" aria-label="save canvas as image" type="button">
+        <i class="fa fa-download" aria-hidden="true"></i>
+        save as image
+      </button>
+    </div>
+
+    <div class="main-container">
+
+      <aside class="tool-container">
+
+        <div id="toolbox" class="toolbox">
+          <fieldset id="tool-selector">
+            <legend><b>Tools</b></legend>
+            <button id="pencil" class="tool-button" aria-label="pencil tool button" type="button" data-tool="pencil"
+              title="Pencil">
+              <i class="fa fa-pencil"></i>
+              <span class="button-label">Pencil</span>
+            </button>
+            <button id="rectangle" class="tool-button" aria-label="rectangle tool button" type="button"
+              data-tool="rectangle" title="Rectangle">
+              <i class="fa fa-regular fa-square"></i>
+              <span class="button-label">Rectangle</span>
+            </button>
+            <button id="ellipse" class="tool-button" aria-label="pencil tool button" type="button" data-tool="ellipse"
+              title="Ellipse">
+              <i class="fa fa-regular fa-circle"></i>
+              <span class="button-label">Ellipse</span>
+            </button>
+            <button id="line" class="tool-button" aria-label="line tool button" type="button" data-tool="line"
+              title="Line">
+              <i class="fa fa-solid fa-slash"></i>
+              <span class="button-label">Line</span>
+            </button>
+            <!-- <button id="bezier" class="tool-button" aria-label="bezier tool button" type="button" data-tool="bezier" -->
+            <!--   title="Bezier"> -->
+            <!--   <i class="fa fa-solid fa-bezier-curve"></i> -->
+            <!--   <span class="button-label">Bezier</span> -->
+            <!-- </button> -->
+            <button id="fill" class="tool-button" aria-label="fill tool button" type="button" data-tool="fill"
+              title="Fill, (it's slow and often buggy)">
+              <i class="fa fa-solid fa-fill"></i>
+              <span class="button-label">Fill (beta)</span>
+            </button>
+            <button id="text" class="tool-button" aria-label="text tool button" type="button" data-tool="text"
+              title="Text tool">
+              <i class="fa fa-solid fa-font"></i>
+              <span class="button-label">Text</span>
+            </button>
+            <button id="image" class="tool-button" aria-label="image tool button" type="button" data-tool="image"
+              title="Image tool">
+              <i class="fa fa-solid fa-image"></i>
+              <span class="button-label">Image</span>
+            </button>
+          </fieldset>
+        </div>
+        <div id="tool-attributes" class="tool-settings"></div>
+        <div class="tool-info-div">
+          <fieldset id="tool-info-box">
+            <legend>ⓘ Info</legend>
+            <div id="tool-info" class="tool-info"></div>
+          </fieldset>
+        </div>
+      </aside>
+
+      <div id="white-board" class="white-board">
+        <div id="canvas-container" class="canvas-container">
+          <canvas id="canvas-preview" width="640" height="640"></canvas>
+          <canvas id="canvas" width="640" height="640"></canvas>
+        </div>
+      </div>
+
+      <aside class="right-side">
+        <div id="user-status-div" class="user-status-div">
+          <fieldset id="user-status">
+            <legend>
+              <b>
+                <i class="fa fa-users" aria-hidden="true"></i>
+                &nbsp;Users
+              </b>
+            </legend>
+            <div class="user-list" id="user-list-div">
+            </div>
+          </fieldset>
+        </div>
+        <div id="user-chat-div" class="user-chat-div">
+          <fieldset id="user-chat">
+            <legend>
+              <i class="fa fa-regular fa-comment"></i>
+              &nbsp;User Chat
+            </legend>
+            <div class="message-list" id="message-list"></div>
+            <form id="message-form" class="message-form">
+              <div class="message-form-div">
+                <input type="text" id="message-input" placeholder="Type your message..." name="message">
+                <button type="submit" id="message-button">Send</button>
+              </div>
+            </form>
+          </fieldset>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <hr>
+  <footer>
+    <b>Todos</b>
+    <ul>
+      <li>Add multiple path tool, something like mirrored drawing.</li>
+      <li>Move, rotate and scale tools</li>
+      <li>Implement zoom</li>
+      <li>Add Image tool</li>
+      <li>Clean up the code (lol)</li>
+    </ul>
+    If you'd like to help me do these things, <a href="https://github.com/jatinkumar-me/collective-canvas"
+      target="_blank">have at!</a>
+    <p>
+      If you found this app useful or interesting, please make sure to leave a <i class="fa fa-star"></i> star.
+    </p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
